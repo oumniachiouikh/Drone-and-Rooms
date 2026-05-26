@@ -1,0 +1,133 @@
+\doxysection{serveranddrone.\+cpp}
+\hypertarget{serveranddrone_8cpp_source}{}\label{serveranddrone_8cpp_source}\doxymbox{\hyperlink{serveranddrone_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{serveranddrone_8h}{serveranddrone.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <QDebug>}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00004}\doxymbox{\hyperlink{class_link_ad8ee63f9c5acce1a85992f9b1af563d9}{00004}}\ \doxymbox{\hyperlink{class_link_ad8ee63f9c5acce1a85992f9b1af563d9}{Link::Link}}(\doxymbox{\hyperlink{class_server}{Server}}\ *n1,\doxymbox{\hyperlink{class_server}{Server}}\ *n2,\textcolor{keyword}{const}\ QPair<Vector2D,Vector2D>\ \&edge):}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00005}00005\ \ \ \ \ node1(n1),node2(n2)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00006}00006\ \ \ \ \ \textcolor{comment}{//\ computation\ of\ the\ length\ of\ the\ link}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00007}00007\ \ \ \ \ \doxymbox{\hyperlink{class_vector2_d}{Vector2D}}\ center=0.5*(edge.first+edge.second);}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00008}00008\ \ \ \ \ distance\ =\ (center-\/\doxymbox{\hyperlink{class_vector2_d}{Vector2D}}(n1-\/>\doxymbox{\hyperlink{class_server_a17cfe740f9ce3cc3699c4f18f48a1f81}{position}}.x(),n1-\/>\doxymbox{\hyperlink{class_server_a17cfe740f9ce3cc3699c4f18f48a1f81}{position}}.y())).\doxymbox{\hyperlink{class_vector2_d_ab08635b0482451cc43b5b399034eff2f}{length}}();}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00009}00009\ \ \ \ \ distance\ +=\ (center-\/\doxymbox{\hyperlink{class_vector2_d}{Vector2D}}(n2-\/>\doxymbox{\hyperlink{class_server_a17cfe740f9ce3cc3699c4f18f48a1f81}{position}}.x(),n2-\/>\doxymbox{\hyperlink{class_server_a17cfe740f9ce3cc3699c4f18f48a1f81}{position}}.y())).length();}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00010}00010\ \ \ \ \ edgeCenter=QPointF(center.\doxymbox{\hyperlink{class_vector2_d_aeb4253ba6555251d010ea4450619029e}{x}},center.\doxymbox{\hyperlink{class_vector2_d_a85215519d3f71d0e6be7d636346f3b7d}{y}});}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00011}00011\ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00013}\doxymbox{\hyperlink{class_link_a2f2468eb363c399cdfb03c0e90b6afe7}{00013}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_link_a2f2468eb363c399cdfb03c0e90b6afe7}{Link::draw}}(QPainter\ \&painter)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00014}00014\ \ \ \ \ painter.drawLine(node1-\/>position,edgeCenter);}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00015}00015\ \ \ \ \ painter.drawLine(node2-\/>position,edgeCenter);}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00016}00016\ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00018}00018\ \textcolor{comment}{/*\ Motions\ of\ the\ drone\ to\ reach\ the\ "{}destination"{}\ position*/}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00019}\doxymbox{\hyperlink{class_drone_aa751c1737fd884fa174062840b44b77a}{00019}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_drone_aa751c1737fd884fa174062840b44b77a}{Drone::move}}(qreal\ dt)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00020}00020\ \ \ \ \ \doxymbox{\hyperlink{class_vector2_d}{Vector2D}}\ dir=\doxymbox{\hyperlink{class_drone_aa95e5b01daa9ba059d9d59e576052871}{destination}}-\/\doxymbox{\hyperlink{class_drone_a1c4e77ec65b47ddaae2a0e2d29f5ea6a}{position}};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00021}00021\ \ \ \ \ \textcolor{keywordtype}{double}\ d=dir.\doxymbox{\hyperlink{class_vector2_d_ab08635b0482451cc43b5b399034eff2f}{length}}();}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordflow}{if}\ (d<\doxymbox{\hyperlink{serveranddrone_8h_a9d0b4474de1fe1da388fdea356392725}{slowDownDistance}})\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00024}00024\ \ \ \ \ \ \ \ \ speed=(d*\doxymbox{\hyperlink{serveranddrone_8h_aa6904c8b762007522a04239ec78f723c}{speedLocal}}/\doxymbox{\hyperlink{serveranddrone_8h_a9d0b4474de1fe1da388fdea356392725}{slowDownDistance}})*dir;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00025}00025\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00026}00026\ \ \ \ \ \ \ \ \ speed+=(\doxymbox{\hyperlink{serveranddrone_8h_a6e0b15157dd0b2921b9d1b35ae10661a}{accelation}}*dt/d)*dir;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00027}00027\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (speed.length()>\doxymbox{\hyperlink{serveranddrone_8h_a88d77fa6e9b5c5790fd1829f1a1c56a2}{speedMax}})\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00028}00028\ \ \ \ \ \ \ \ \ \ \ \ \ speed.normalize();}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00029}00029\ \ \ \ \ \ \ \ \ \ \ \ \ speed*=\doxymbox{\hyperlink{serveranddrone_8h_a88d77fa6e9b5c5790fd1829f1a1c56a2}{speedMax}};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00030}00030\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00031}00031\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00032}00032\ \ \ \ \ \textcolor{comment}{//\ new\ position\ and\ orientation\ of\ the\ drone}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00033}00033\ \ \ \ \ \doxymbox{\hyperlink{class_drone_a1c4e77ec65b47ddaae2a0e2d29f5ea6a}{position}}+=(dt*speed);}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00034}00034\ \ \ \ \textcolor{comment}{//Vector2D\ Vn\ =\ (1.0/speed.length())*speed;}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00037}00037\ \ \ \ \ \textcolor{keywordtype}{double}\ sl\ =\ speed.length();}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00038}00038\ \ \ \ \ \textcolor{keywordflow}{if}\ (sl\ <\ 1e-\/4)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00040}00040\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00041}00041\ \ \ \ \ \doxymbox{\hyperlink{class_vector2_d}{Vector2D}}\ Vn\ =\ (1.0/sl)\ *\ speed;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00044}00044\ \ \ \ \ \textcolor{keywordflow}{if}\ (Vn.\doxymbox{\hyperlink{class_vector2_d_a85215519d3f71d0e6be7d636346f3b7d}{y}}==0)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (Vn.\doxymbox{\hyperlink{class_vector2_d_aeb4253ba6555251d010ea4450619029e}{x}}>0)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_drone_adb35c0604f9e7fd1b35fc6bd3fb740a7}{azimut}}\ =\ -\/90;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_drone_adb35c0604f9e7fd1b35fc6bd3fb740a7}{azimut}}\ =\ 90.0;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00050}00050\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (Vn.\doxymbox{\hyperlink{class_vector2_d_a85215519d3f71d0e6be7d636346f3b7d}{y}}>0)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_drone_adb35c0604f9e7fd1b35fc6bd3fb740a7}{azimut}}\ =\ 180.0-\/180.0*atan(Vn.\doxymbox{\hyperlink{class_vector2_d_aeb4253ba6555251d010ea4450619029e}{x}}/Vn.\doxymbox{\hyperlink{class_vector2_d_a85215519d3f71d0e6be7d636346f3b7d}{y}})/M\_PI;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00052}00052\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00053}00053\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_drone_adb35c0604f9e7fd1b35fc6bd3fb740a7}{azimut}}\ =\ -\/180.0*atan(Vn.\doxymbox{\hyperlink{class_vector2_d_aeb4253ba6555251d010ea4450619029e}{x}}/Vn.\doxymbox{\hyperlink{class_vector2_d_a85215519d3f71d0e6be7d636346f3b7d}{y}})/M\_PI;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00054}00054\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00056}00056\ \ \ \ \ \textcolor{comment}{/*\ Write\ here\ your\ code\ that\ manages\ drone\ trajectories\ */}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00065}00065\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{class_drone_aa95e5b01daa9ba059d9d59e576052871}{destination}}\ -\/\ \doxymbox{\hyperlink{class_drone_a1c4e77ec65b47ddaae2a0e2d29f5ea6a}{position}}).length()\ >\ \doxymbox{\hyperlink{serveranddrone_8h_a40f3ef94787cd79ae4914b081d968946}{minDistance}})\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00067}00067\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00070}00070\ \ \ \ \ \textcolor{keywordflow}{if}\ (!connectedTo)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_drone_aa95e5b01daa9ba059d9d59e576052871}{destination}}\ =\ \doxymbox{\hyperlink{class_drone_a1c4e77ec65b47ddaae2a0e2d29f5ea6a}{position}};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ speed\ =\ \doxymbox{\hyperlink{class_vector2_d}{Vector2D}}(0,0);}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00074}00074\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00077}00077\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_drone_a45ccef49593fe018527704107b3b25f7}{target}}\ \&\&\ connectedTo\ ==\ \doxymbox{\hyperlink{class_drone_a45ccef49593fe018527704107b3b25f7}{target}})\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00078}00078\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_drone_aa95e5b01daa9ba059d9d59e576052871}{destination}}\ =\ \doxymbox{\hyperlink{class_drone_a1c4e77ec65b47ddaae2a0e2d29f5ea6a}{position}};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00079}00079\ \ \ \ \ \ \ \ \ speed\ =\ \doxymbox{\hyperlink{class_vector2_d}{Vector2D}}(0,0);}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00080}00080\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00081}00081\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00082}00082\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00084}00084\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vector2_d}{Vector2D}}\ curServerPos(connectedTo-\/>position.x(),\ connectedTo-\/>position.y());}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00087}00087\ \ \ \ \ \textcolor{keyword}{const}\ qreal\ epsServer\ =\ 1.0;\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00088}00088\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{class_drone_aa95e5b01daa9ba059d9d59e576052871}{destination}}\ -\/\ curServerPos).length()\ <\ epsServer)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00091}00091\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{class_drone_a45ccef49593fe018527704107b3b25f7}{target}})\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00092}00092\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_drone_aa95e5b01daa9ba059d9d59e576052871}{destination}}\ =\ \doxymbox{\hyperlink{class_drone_a1c4e77ec65b47ddaae2a0e2d29f5ea6a}{position}};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00093}00093\ \ \ \ \ \ \ \ \ \ \ \ \ speed\ =\ \doxymbox{\hyperlink{class_vector2_d}{Vector2D}}(0,0);}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00095}00095\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_link}{Link}}\ *next\ =\ connectedTo-\/>bestDistance[\doxymbox{\hyperlink{class_drone_a45ccef49593fe018527704107b3b25f7}{target}}-\/>id].first;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00101}00101\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!next)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00102}00102\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_drone_aa95e5b01daa9ba059d9d59e576052871}{destination}}\ =\ \doxymbox{\hyperlink{class_drone_a1c4e77ec65b47ddaae2a0e2d29f5ea6a}{position}};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00103}00103\ \ \ \ \ \ \ \ \ \ \ \ \ speed\ =\ \doxymbox{\hyperlink{class_vector2_d}{Vector2D}}(0,0);}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00108}00108\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_drone_aa95e5b01daa9ba059d9d59e576052871}{destination}}\ =\ next-\/>\doxymbox{\hyperlink{class_link_abbfaf14fe589d975378a970b135bb1c9}{getEdgeCenter}}();}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00109}00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00110}00110\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00113}00113\ \ \ \ \ \textcolor{keyword}{const}\ qreal\ epsDoor\ =\ 1.0;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00114}00114\ \ \ \ \ \doxymbox{\hyperlink{class_link}{Link}}\ *crossed\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00117}00117\ \ \ \ \ \textcolor{keywordflow}{for}\ (\doxymbox{\hyperlink{class_link}{Link}}\ *\ \textcolor{keyword}{const}\ \&l\ :\ connectedTo-\/>links)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00119}00119\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!l)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00122}00122\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((l-\/>\doxymbox{\hyperlink{class_link_abbfaf14fe589d975378a970b135bb1c9}{getEdgeCenter}}()\ -\/\ \doxymbox{\hyperlink{class_drone_aa95e5b01daa9ba059d9d59e576052871}{destination}}).length()\ <\ epsDoor)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00123}00123\ \ \ \ \ \ \ \ \ \ \ \ \ crossed\ =\ l;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00124}00124\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00125}00125\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00126}00126\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00128}00128\ \ \ \ \ \textcolor{keywordflow}{if}\ (!crossed)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00129}00129\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_drone_aa95e5b01daa9ba059d9d59e576052871}{destination}}\ =\ \doxymbox{\hyperlink{class_drone_a1c4e77ec65b47ddaae2a0e2d29f5ea6a}{position}};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00130}00130\ \ \ \ \ \ \ \ \ speed\ =\ \doxymbox{\hyperlink{class_vector2_d}{Vector2D}}(0,0);}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00131}00131\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00132}00132\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00133}00133\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00135}00135\ \ \ \ \ \doxymbox{\hyperlink{class_server}{Server}}\ *other\ =\ (crossed-\/>\doxymbox{\hyperlink{class_link_ad8d98f25c42980a9db35299ee9e440fc}{getNode1}}()\ ==\ connectedTo)\ ?\ crossed-\/>\doxymbox{\hyperlink{class_link_a54716a0cb68ac71c1cb46e113e2789ee}{getNode2}}()\ :\ crossed-\/>\doxymbox{\hyperlink{class_link_ad8d98f25c42980a9db35299ee9e440fc}{getNode1}}();}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00136}00136\ \ \ \ \ connectedTo\ =\ other;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00137}00137\ \ \ \ \ \doxymbox{\hyperlink{class_drone_aa95e5b01daa9ba059d9d59e576052871}{destination}}\ =\ \doxymbox{\hyperlink{class_vector2_d}{Vector2D}}(other-\/>\doxymbox{\hyperlink{class_server_a17cfe740f9ce3cc3699c4f18f48a1f81}{position}}.x(),\ other-\/>\doxymbox{\hyperlink{class_server_a17cfe740f9ce3cc3699c4f18f48a1f81}{position}}.y());}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00138}00138\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00139}00139\ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00140}00140\ }
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00141}\doxymbox{\hyperlink{class_drone_a5b9999237d302e66a007834d662f087f}{00141}}\ \doxymbox{\hyperlink{class_server}{Server}}*\ \doxymbox{\hyperlink{class_drone_a5b9999237d302e66a007834d662f087f}{Drone::overflownArea}}(QList<Server>\&\ list)\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00142}00142\ \ \ \ \ \textcolor{keyword}{auto}\ it=list.begin();}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00143}00143\ \ \ \ \ \textcolor{keywordflow}{while}\ (it!=list.end()\ \&\&\ !it-\/>area.contains(\doxymbox{\hyperlink{class_drone_a1c4e77ec65b47ddaae2a0e2d29f5ea6a}{position}}))\ \{}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00144}00144\ \ \ \ \ \ \ \ \ it++;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00145}00145\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00146}00146\ \ \ \ \ connectedTo=\ it!=list.end()?\&(*it):\textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00147}00147\ \ \ \ \ \textcolor{keywordflow}{return}\ connectedTo;}
+\DoxyCodeLine{\Hypertarget{serveranddrone_8cpp_source_l00148}00148\ \}}
+
+\end{DoxyCode}

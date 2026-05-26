@@ -1,0 +1,1 @@
+The complexity is o(n² × m²) because each pair of servers is compared and all their polygon edges are checked.
