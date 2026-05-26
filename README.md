@@ -70,6 +70,6 @@ Drone-and-Rooms/
 
 ## Author
 
-**Oumnia Chiouikh** — M1 LAS, Université de Franche-Comté
+**Oumnia Chiouikh** — M1 IOT, Université Marie et Louis Pasteur
 
 *Project supervised within the LAS (Logiciels Adaptables et Systèmes) module.*
