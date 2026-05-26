@@ -1,62 +1,75 @@
-# DronesAndRooms
+# Drone-and-Rooms
 
-Master 1 mini-project — Simulation of drone navigation between servers using Voronoi diagrams and Delaunay triangulation.
+**Drone navigation simulation using Voronoi diagrams and Delaunay triangulation.**
 
-## Overview
+A Qt/C++ desktop application that models a network of servers with coverage zones and simulates autonomous drone flight between them. The project demonstrates computational geometry algorithms applied to spatial partitioning and pathfinding.
 
-A Qt/C++ desktop application that:
-- Loads a **JSON configuration** describing servers (positions, names, colors) and drones (starting positions, target servers)
-- Generates a **Voronoi diagram** partitioning the space into server coverage zones
-- Computes **Voronoi links** between adjacent servers and **shortest paths** using Dijkstra-like distance arrays
-- Animates **drone movement** along computed paths with acceleration/deceleration physics
-- Visualizes everything on a 2D canvas with polygon triangulation (ear-clipping + Delaunay)
+---
 
 ## Features
 
-- JSON-based scene configuration (`json/simple.json`, `json/arcane.json`)
-- Interactive GUI with load, show graph, move drones, and credits actions
-- 2D rendering with walls, server areas, links, and drone animation
-- Polygon triangulation for area computation and containment tests
+- **Voronoi-based spatial partitioning** — each server owns a polygon zone computed from its neighbors, forming a fully tiled map
+- **Delaunay triangulation** — ensures robust polygon triangulation with support for flippable edges and circumcircle checks
+- **Drone physics simulation** — acceleration, deceleration, max speed, and orientation tracking
+- **Shortest-path routing** — distance array computed between all servers, drones follow optimal links
+- **JSON scene configuration** — define servers (name, position, color) and drones (start, target) in simple JSON files
+- **Real-time 2D rendering** — animated visualization of drones moving through server zones
+- **Interactive GUI** — load scenes, toggle graph overlay, start/stop drone movement, credits dialog
 
 ## Requirements
 
-- **Qt 6.x** (Core, Widgets, GUI modules)
-- C++17 compiler
-- qmake or cmake
+- **Qt 6.x** (Core, Widgets, GUI)
+- C++17 or later
+- qmake (included with Qt)
 
 ## Building
 
 ```bash
-cd DronesAndRooms
+git clone https://github.com/oumniachiouikh/Drone-and-Rooms.git
+cd Drone-and-Rooms
 qmake DronesAndRooms.pro
 make
 ```
 
-Or open `DronesAndRooms.pro` in Qt Creator and build from there.
+Alternatively, open `DronesAndRooms.pro` in **Qt Creator** and click **Build**.
 
 ## Usage
 
-1. Launch the application — it loads `json/simple.json` by default
-2. Use menu to load other JSON files, show the graph, or start drone movement
-3. Watch drones navigate across Voronoi cells toward their targets
+1. Launch the application — `json/simple.json` loads automatically
+2. Use the **File** menu to load other scenes (`json/arcane.json`)
+3. Toggle **Show graph** to display server links
+4. Click **Move drones** to start animation
+5. Watch drones navigate across Voronoi cells toward their target servers
 
 ## Project structure
 
 ```
-DronesAndRooms/
-  main.cpp              — Entry point
-  mainwindow.ui/.h/.cpp — Main window (menu, JSON loading, animation timer)
-  canvas.cpp/.h         — 2D rendering widget
-  serveranddrone.cpp/.h — Server, Link, and Drone classes
-  polygon.cpp/.h        — Polygon & Triangle (triangulation, containment, Delaunay)
-  trianglemesh.cpp/.h   — Triangle mesh utilities
-  vector2d.cpp/.h       — 2D vector math
-  determinant.cpp/.h    — Matrix determinant (2x2, 3x3, 4x4) for Delaunay checks
-  json/                 — JSON scene files
-  media/                — Icons / images
-  html/                 — Doxygen documentation
+Drone-and-Rooms/
+├── main.cpp                 # Application entry point
+├── mainwindow.ui/.h/.cpp    # Main window (menu actions, JSON loader, animation timer, routing)
+├── canvas.cpp/.h            # 2D rendering widget (draws servers, zones, links, drones)
+├── serveranddrone.cpp/.h    # Server, Link, and Drone classes with movement physics
+├── polygon.cpp/.h           # Polygon & Triangle (ear-clipping triangulation, Delaunay, containment)
+├── trianglemesh.cpp/.h      # Triangle mesh data structure
+├── vector2d.cpp/.h          # 2D vector arithmetic
+├── determinant.cpp/.h       # 2×2, 3×3, 4×4 matrix determinants (Delaunay circumcircle test)
+├── json/                    # Scene configuration files (simple.json, arcane.json)
+├── media/                   # Application icons
+└── html/                    # Doxygen-generated documentation
 ```
+
+## Algorithms
+
+| Algorithm | Purpose |
+|-----------|---------|
+| Voronoi diagram | Partition space into server coverage zones from Delaunay links |
+| Ear-clipping triangulation | Decompose polygons into triangles for rendering and containment tests |
+| Delaunay refinement | Improve triangle quality via flippable-edge detection |
+| Dijkstra-like distance array | Compute shortest paths between all server pairs |
+| PID-inspired drone motion | Smooth acceleration and deceleration toward waypoints |
 
 ## Author
 
-M1 LAS — Project supervised by [supervisor name]
+**Oumnia Chiouikh** — M1 LAS, Université de Franche-Comté
+
+*Project supervised within the LAS (Logiciels Adaptables et Systèmes) module.*
